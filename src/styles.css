@@ -32,65 +32,14 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
 .gift-tag { @apply inline-flex items-center gap-2 text-[11px] font-semibold; color: #e1c8b4; }
 .gift-tag svg { color: #edb389; }
 
-.hero {
-  @apply relative isolate my-6 flex min-h-[300px] items-center overflow-hidden rounded-xl border px-10 py-7 max-sm:min-h-0 max-sm:px-5 max-sm:py-6;
-  border-color: #593332;
-  background:
-    radial-gradient(ellipse at 85% 52%, #712d2b 0%, transparent 65%),
-    linear-gradient(110deg, #241617 15%, #2f181b 54%, #431e21 100%);
-}
-.hero-copy { @apply relative z-10; }
 .kicker, .micro-label, .snapshot-date, .metric h3 {
   @apply text-[10px] font-bold uppercase tracking-[.14em];
 }
-.kicker { @apply inline-flex flex-wrap items-center gap-2.5; color: #f1bab0; }
+.kicker { @apply inline-flex flex-wrap items-center gap-2.5; color: #dfcece; }
 .red-mark { @apply inline-block h-[2px] w-4 shrink-0 rounded-full; background: var(--accent); }
-.kicker-divider { color: #ad7e7b; }
-.hero h1 {
-  @apply mt-3 font-display text-[clamp(60px,8vw,100px)] leading-[.79] font-extrabold tracking-[-.025em] uppercase;
-}
-.hero h1 > span { display: block; }
-.hero-period { color: var(--accent); }
-.hero-description { @apply mt-4 text-sm leading-relaxed sm:text-[15px]; color: #ead0ca; }
-.hero-link { @apply mt-3 inline-flex items-center gap-2 rounded-md border px-3 py-2 text-xs font-semibold; border-color: #9b625b; }
-.hero-link:hover { background: #ff775222; border-color: var(--accent); }
-.hero-link svg { color: var(--accent); }
-.hero-art {
-  @apply pointer-events-none absolute inset-y-0 right-0 w-[61%];
-  overflow: hidden;
-  background: repeating-linear-gradient(0deg, transparent 0 4px, #07000015 5px);
-  mask-image: linear-gradient(90deg, transparent, #000 34%);
-}
-.pitch {
-  @apply absolute top-1/2 left-[49%] h-[74%] w-[77%];
-  border: 1px solid #ffad8b78;
-  background: repeating-linear-gradient(90deg, #f77b611a 0 10%, #f77b6105 10% 20%);
-  box-shadow: 0 0 55px #ff775220, inset 0 0 50px #e75b3029;
-  transform: translate(-48%, -49%) rotate(-15deg) skewX(-13deg);
-}
-.pitch-halfway { @apply absolute inset-y-0 left-1/2; border-left: 1px solid #ffad8b78; }
-.pitch-circle { @apply absolute top-1/2 left-1/2 aspect-square w-[25%] -translate-1/2 rounded-full; border: 1px solid #ffad8b78; }
-.pitch-box { @apply absolute top-1/2 h-[46%] w-[19%] -translate-y-1/2; border: 1px solid #ffad8b78; }
-.pitch-box-left { left: -1px; }
-.pitch-box-right { right: -1px; }
-.pitch-box::after { @apply absolute top-1/2 h-[49%] w-[50%] -translate-y-1/2; border: 1px solid #ffad8b78; content: ""; }
-.pitch-box-left::after { left: -1px; }
-.pitch-box-right::after { right: -1px; }
-.hero-scanline { @apply absolute inset-x-0 top-[62%] h-px; background: linear-gradient(90deg, transparent, #ff998ec2, transparent); }
-.hero-cross { @apply absolute font-mono text-xl; color: #ffbfad90; }
-.hero-cross-first { top: 14%; right: 9%; }
-.hero-cross-second { bottom: 11%; right: 14%; }
-.hero-beacon {
-  @apply absolute top-[53%] right-[28%] grid size-[65px] place-items-center rounded-full;
-  border: 1px solid #ff9279;
-  box-shadow: 0 0 0 11px #ff8b7620, 0 0 44px #ff62457a;
-  color: #ffc1ad;
-  background: #4b2326de;
-}
 
-.dashboard { @apply scroll-mt-5; }
+.dashboard { @apply pt-5 sm:pt-6; }
 .dashboard-label { @apply mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2; }
-.dashboard-label .kicker { color: #dfcece; }
 .snapshot-date { @apply inline-flex items-center gap-2; color: var(--muted); }
 .snapshot-date time { color: var(--white); }
 .dashboard-grid { @apply grid border-y md:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]; border-color: var(--stroke); }
@@ -189,10 +138,6 @@ td:nth-last-child(-n+3), thead th:nth-last-child(-n+3) { text-align: right; }
   .brand-icon { width: 28px; height: 28px; }
   .gift-tag { font-size: 10px; }
   .gift-tag svg { width: 13px; }
-  .hero { margin-block: 1rem 1.4rem; }
-  .hero h1 { font-size: clamp(49px, 12vw, 76px); }
-  .hero-art { width: 78%; opacity: .44; }
-  .hero-beacon { right: 20%; }
   .position-tag { padding-inline: .45rem; }
   .panel-heading h2 { font-size: 25px; }
 }

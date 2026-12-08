@@ -1,9 +1,8 @@
 import { StrictMode, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { Activity, ArrowDown, ArrowRight, ChevronDown, Crosshair, Gift, Goal, Megaphone, Shuffle, Siren } from 'lucide-react'
+import { Activity, ArrowRight, ChevronDown, Crosshair, Gift, Goal, Megaphone, Shuffle, Siren } from 'lucide-react'
 import '@fontsource/barlow-condensed/latin-600.css'
 import '@fontsource/barlow-condensed/latin-700.css'
-import '@fontsource/barlow-condensed/latin-800.css'
 import '@fontsource-variable/inter'
 import snapshot from './data/league.json'
 import { getSurvivalOutlook, safetyTarget } from './survival'
@@ -49,31 +48,6 @@ function Masthead() {
         <span className="gift-tag"><Gift size={15} aria-hidden="true" /> Secret Santa edition</span>
       </div>
     </header>
-  )
-}
-
-function Hero() {
-  return (
-    <section className="hero">
-      <div className="hero-copy">
-        <p className="kicker"><span className="red-mark" /> Manchester United <span className="kicker-divider">/</span> {season} season</p>
-        <h1>United<span>Survival Kit<span className="hero-period">.</span></span></h1>
-        <p className="hero-description">Ninety minutes of football. A full week to explain it.</p>
-        <a className="hero-link" href="#dashboard">Check the damage <ArrowDown size={15} aria-hidden="true" /></a>
-      </div>
-      <div className="hero-art" aria-hidden="true">
-        <div className="pitch">
-          <div className="pitch-halfway" />
-          <div className="pitch-circle" />
-          <div className="pitch-box pitch-box-left" />
-          <div className="pitch-box pitch-box-right" />
-        </div>
-        <div className="hero-scanline" />
-        <div className="hero-cross hero-cross-first">+</div>
-        <div className="hero-cross hero-cross-second">+</div>
-        <div className="hero-beacon"><Activity size={30} strokeWidth={1.5} /></div>
-      </div>
-    </section>
   )
 }
 
@@ -224,19 +198,16 @@ function App() {
   return (
     <div id="top">
       <Masthead />
-      <main className="shell">
-        <Hero />
-        <div id="dashboard" className="dashboard">
-          <div className="dashboard-label">
-            <span className="kicker"><span className="red-mark" /> The damage report</span>
-            <span className="snapshot-date"><span className="green-dot" /> FPL snapshot <time dateTime={updatedAt}>{shortDate.format(new Date(updatedAt))}</time></span>
-          </div>
-          <div className="dashboard-grid">
-            <SurvivalMonitor openTable={() => { tableRef.current.open = true }} />
-            <ExcuseGenerator />
-          </div>
-          <LeagueTable tableRef={tableRef} />
+      <main id="dashboard" className="shell dashboard">
+        <div className="dashboard-label">
+          <h1 className="kicker"><span className="red-mark" /> The damage report</h1>
+          <span className="snapshot-date"><span className="green-dot" /> FPL snapshot <time dateTime={updatedAt}>{shortDate.format(new Date(updatedAt))}</time></span>
         </div>
+        <div className="dashboard-grid">
+          <SurvivalMonitor openTable={() => { tableRef.current.open = true }} />
+          <ExcuseGenerator />
+        </div>
+        <LeagueTable tableRef={tableRef} />
       </main>
       <footer className="shell site-footer">
         <p>The relegation estimate uses league position, season pace and recent form. The 40-point target is a rule of thumb.</p>
