@@ -19,16 +19,16 @@ const matchDate = new Intl.DateTimeFormat('en-GB', {
 const formLabels = { W: 'Win', D: 'Draw', L: 'Loss' }
 
 const excuses = [
-  ['We’re still in a transition phase.', 'The long-term project'],
-  ['The grass was too long.', 'The groundskeeper defence'],
-  ['Individual errors cost us.', 'The collective statement'],
-  ['We won the second half on expected goals.', 'The spreadsheet special'],
-  ['We were the better team until they scored.', 'The tactical debrief'],
-  ['Their keeper always turns into prime Buffon against us.', 'The goalkeeper conspiracy'],
-  ['It’s a difficult place to go.', 'Also available for home games'],
-  ['The early kick-off disrupted our rhythm.', 'The sleep specialist'],
-  ['We’re two transfer windows away.', 'The annual renewal'],
-  ['If that goes in, it’s a different game.', 'The alternate timeline'],
+  'We’re still in transition. The transition is due a testimonial.',
+  'The grass was too long. Our passing game never stood a chance at ankle height.',
+  'Individual errors. There just happened to be eleven individuals.',
+  'We won on xG. I’ve muted the actual score.',
+  'We won the warm-up. Nobody wants to talk about that.',
+  'Their keeper picked a very convenient day to turn into prime Buffon.',
+  'It’s a difficult place to go. Yes, I know it was Old Trafford.',
+  'VAR checked every angle except the one in my head.',
+  'We’re two transfer windows away. I didn’t say which year.',
+  'The lads showed character. The ball showed no interest.',
 ]
 
 function Form({ results }) {
@@ -58,7 +58,7 @@ function Hero() {
       <div className="hero-copy">
         <p className="kicker"><span className="red-mark" /> Manchester United <span className="kicker-divider">/</span> {season} season</p>
         <h1>United<span>Survival Kit<span className="hero-period">.</span></span></h1>
-        <p className="hero-description">For the supporter who’s seen it all.<br className="sm:hidden" /> And still tunes in next week.</p>
+        <p className="hero-description">Ninety minutes of football. A full week to explain it.</p>
         <a className="hero-link" href="#dashboard">Check the damage <ArrowDown size={15} aria-hidden="true" /></a>
       </div>
       <div className="hero-art" aria-hidden="true">
@@ -85,13 +85,10 @@ function SurvivalMonitor({ openTable }) {
         : probability >= 60 ? 'High alert' : probability >= 30 ? 'Elevated risk' : 'Low risk'
 
   return (
-    <section className="survival-panel panel" aria-labelledby="survival-title">
+    <section className="survival-panel" aria-labelledby="survival-title">
       <div className="panel-heading">
         <span className="section-icon"><Activity size={20} aria-hidden="true" /></span>
-        <div>
-          <h2 id="survival-title">Survival monitor</h2>
-          <p>Premier League status</p>
-        </div>
+        <h2 id="survival-title">Survival monitor</h2>
         <span className="position-tag"><span className={united.position >= 18 ? 'red-dot' : 'green-dot'} />{united.position}{ordinalSuffix(united.position)} place</span>
       </div>
       <div className="metrics">
@@ -117,11 +114,12 @@ function SurvivalMonitor({ openTable }) {
           <p className="metric-note">{united.points} points earned <span className="note-separator">/</span> {safetyTarget} target</p>
         </div>
       </div>
-      <div className="monitor-footer">
-        <span className="micro-label">Last five matches</span>
+      <div className="form-row">
+        <span className="micro-label">Last five</span>
         <Form results={united.form} />
-        <a className="text-link" href="#table" onClick={openTable}>League table <ArrowRight size={14} aria-hidden="true" /></a>
+        <a className="text-link" href="#table" onClick={openTable}>Full table <ArrowRight size={14} aria-hidden="true" /></a>
       </div>
+      <MatchStrip />
     </section>
   )
 }
@@ -133,7 +131,6 @@ function ordinalSuffix(number) {
 
 function ExcuseGenerator() {
   const [current, setCurrent] = useState(0)
-  const [quote, attribution] = excuses[current]
 
   function generate() {
     const step = 1 + Math.floor(Math.random() * (excuses.length - 1))
@@ -141,20 +138,22 @@ function ExcuseGenerator() {
   }
 
   return (
-    <section className="excuse-panel panel" aria-labelledby="excuse-title">
+    <section className="excuse-panel" aria-labelledby="excuse-title">
       <div className="panel-heading">
         <span className="section-icon"><Megaphone size={20} aria-hidden="true" /></span>
         <div>
           <h2 id="excuse-title">Excuse generator</h2>
-          <p>For the post-match group chat</p>
+          <p>The group chat saw the match. Deny everything.</p>
         </div>
       </div>
-      <div className="excuse-content" aria-live="polite" aria-atomic="true">
-        <blockquote>“{quote}”</blockquote>
-        <p><span /> {attribution}</p>
+      <div className="excuse-content">
+        {excuses.map(excuse => (
+          <span className="excuse-measure" key={excuse} aria-hidden="true">“{excuse}”</span>
+        ))}
+        <blockquote aria-live="polite" aria-atomic="true">“{excuses[current]}”</blockquote>
       </div>
       <button className="excuse-button" type="button" onClick={generate}>
-        <Shuffle size={17} aria-hidden="true" /> Generate excuse <ArrowRight size={17} aria-hidden="true" />
+        <Shuffle size={17} aria-hidden="true" /> Give me an excuse <ArrowRight size={17} aria-hidden="true" />
       </button>
     </section>
   )
@@ -165,7 +164,7 @@ function MatchStrip() {
   const status = { final: 'Last result', provisional: 'Provisional result', live: 'Match in progress' }
   const hasScore = active?.homeScore != null && active?.awayScore != null
   return (
-    <section className="match-strip panel" aria-label="Manchester United fixtures">
+    <section className="match-strip" aria-label="Manchester United fixtures">
       <div className="match-item">
         <span className="match-icon"><Goal size={20} aria-hidden="true" /></span>
         <div>
@@ -195,7 +194,7 @@ function MatchStrip() {
 
 function LeagueTable({ tableRef }) {
   return (
-    <details className="league-details panel" id="table" ref={tableRef}>
+    <details className="league-details" id="table" ref={tableRef}>
       <summary>
         <span>Premier League table</span>
         <span className="season-label">{season}</span>
@@ -229,14 +228,13 @@ function App() {
         <Hero />
         <div id="dashboard" className="dashboard">
           <div className="dashboard-label">
-            <span className="kicker"><span className="red-mark" /> Matchday dashboard</span>
+            <span className="kicker"><span className="red-mark" /> The damage report</span>
             <span className="snapshot-date"><span className="green-dot" /> FPL snapshot <time dateTime={updatedAt}>{shortDate.format(new Date(updatedAt))}</time></span>
           </div>
           <div className="dashboard-grid">
             <SurvivalMonitor openTable={() => { tableRef.current.open = true }} />
             <ExcuseGenerator />
           </div>
-          <MatchStrip />
           <LeagueTable tableRef={tableRef} />
         </div>
       </main>
