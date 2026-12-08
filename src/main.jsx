@@ -120,6 +120,62 @@ function ExcuseGenerator() {
   )
 }
 
+function MatchPredictor({ fixture }) {
+  const [prediction, setPrediction] = useState(null)
+
+  function predict(event) {
+    event.preventDefault()
+    const scores = new FormData(event.currentTarget)
+    const homeGoals = Number(scores.get('homeGoals'))
+    const awayGoals = Number(scores.get('awayGoals'))
+    const goalDifference = fixture.home === united.name ? homeGoals - awayGoals : awayGoals - homeGoals
+
+    setPrediction({ score: `${homeGoals}–${awayGoals}`, goalDifference })
+  }
+
+  return (
+    <section className="match-predictor" aria-labelledby="predictor-title">
+      <div className="predictor-heading">
+        <h2 id="predictor-title">Next Match Delusion Predictor</h2>
+        {fixture && <time className="match-date" dateTime={fixture.kickoff}>{matchDate.format(new Date(fixture.kickoff))} UK</time>}
+      </div>
+      {fixture ? (
+        <>
+          <form className="prediction-form" onSubmit={predict}>
+            <div className="prediction-scoreline">
+              <label>
+                {fixture.home}
+                <input name="homeGoals" type="number" inputMode="numeric" min="0" max="99" step="1" defaultValue="0" required />
+              </label>
+              <span className="prediction-separator" aria-hidden="true">–</span>
+              <label>
+                {fixture.away}
+                <input name="awayGoals" type="number" inputMode="numeric" min="0" max="99" step="1" defaultValue="0" required />
+              </label>
+            </div>
+            <button className="prediction-button" type="submit">Check my prediction</button>
+          </form>
+          <div className="prediction-result" role="status">
+            {prediction && (
+              <>
+                <strong>{prediction.score}</strong> {predictionMessage(prediction.goalDifference)}
+              </>
+            )}
+          </div>
+        </>
+      ) : <p className="match-detail muted">No upcoming fixture scheduled.</p>}
+    </section>
+  )
+}
+
+function predictionMessage(goalDifference) {
+  if (goalDifference > 0) return 'This is a highly unlikely scenario, but you’re legally entitled to say “we’re back” until the next kickoff.'
+  if (goalDifference === 0) return 'A point. Call it a platform to build on and leave the group chat before anyone asks what that means.'
+
+  const measures = Math.min(3, -goalDifference)
+  return `Pre-pour forecast: ${measures} imaginary ${measures === 1 ? 'measure' : 'measures'} of whisky. Keep the receipt for the rebuild.`
+}
+
 function MatchStrip() {
   const active = fixtures.current ?? fixtures.latest
   const status = { final: 'Last result', provisional: 'Provisional result', live: 'Match in progress' }
@@ -136,17 +192,7 @@ function MatchStrip() {
           ) : <p className="match-detail">No result yet</p>}
         </div>
       </div>
-      <div className="match-item">
-        <div>
-          <p className="micro-label">Next fixture</p>
-          {fixtures.next ? (
-            <>
-              <p className="match-detail">{fixtures.next.home} <span className="muted">vs</span> {fixtures.next.away}</p>
-              <time className="match-date" dateTime={fixtures.next.kickoff}>{matchDate.format(new Date(fixtures.next.kickoff))} UK</time>
-            </>
-          ) : <p className="match-detail">No upcoming fixture scheduled</p>}
-        </div>
-      </div>
+      <MatchPredictor key={fixtures.next?.id} fixture={fixtures.next} />
     </section>
   )
 }

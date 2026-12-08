@@ -78,10 +78,30 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
 .excuse-button:hover { background: #ff947e; }
 .excuse-button:active { background: #ed5c47; }
 
-.match-strip { @apply grid gap-x-6 gap-y-3 border-y py-3.5 sm:grid-cols-2 md:mt-5; border-color: var(--stroke); }
+.match-strip { @apply grid gap-x-6 gap-y-4 border-y py-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] md:mt-5; border-color: var(--stroke); }
 .match-detail { @apply mt-1 flex flex-wrap items-center gap-x-1.5 text-[13px] font-semibold; }
 .score { @apply rounded px-1.5 py-0.5 font-bold tabular-nums; background: #3e292b; color: #ffb5a4; }
-.match-date { @apply mt-1 block text-[11px]; color: var(--muted); }
+.match-date { @apply block text-[11px]; color: var(--muted); }
+.predictor-heading { @apply flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1; }
+.predictor-heading h2 { @apply font-display text-[25px] leading-none font-bold; }
+.prediction-form { @apply mt-3 flex flex-wrap items-end gap-x-3 gap-y-2.5; }
+.prediction-scoreline { @apply grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-2 min-[420px]:w-fit min-[420px]:grid-cols-[minmax(6rem,1fr)_auto_minmax(6rem,1fr)]; }
+.prediction-scoreline label { @apply grid gap-1.5 text-xs font-semibold; }
+.prediction-scoreline input {
+  @apply h-11 w-full min-w-0 rounded border px-2.5 font-display text-[24px] leading-none tabular-nums;
+  background: #211b1d;
+  border-color: #58464a;
+}
+.prediction-separator { @apply mb-3 text-sm; color: var(--muted); }
+.prediction-button {
+  @apply min-h-11 w-fit cursor-pointer rounded-md border px-3 text-xs font-bold transition-colors;
+  border-color: #a95b4f;
+  color: #ffab9b;
+}
+.prediction-button:hover { background: #392324; }
+.prediction-result { @apply mt-2 text-xs leading-relaxed; color: var(--muted); }
+.prediction-result:empty { margin-top: 0; }
+.prediction-result strong { @apply mr-1 font-bold tabular-nums; color: var(--white); }
 
 .league-details { @apply scroll-mt-5 border-b; border-color: var(--stroke); }
 .league-details summary { @apply flex min-h-[50px] cursor-pointer list-none items-center gap-3; }
