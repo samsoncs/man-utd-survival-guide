@@ -1,0 +1,411 @@
+{
+  "updatedAt": "2026-12-08T11:26:18.885Z",
+  "season": "2026/27",
+  "totalMatches": 38,
+  "unitedId": 16,
+  "table": [
+    {
+      "id": 1,
+      "code": 3,
+      "name": "Arsenal",
+      "shortName": "ARS",
+      "played": 14,
+      "points": 31,
+      "goalsFor": 21,
+      "goalsAgainst": 11,
+      "form": [
+        "W",
+        "D",
+        "D",
+        "D",
+        "D"
+      ],
+      "goalDifference": 10,
+      "position": 1
+    },
+    {
+      "id": 15,
+      "code": 43,
+      "name": "Man City",
+      "shortName": "MCI",
+      "played": 14,
+      "points": 27,
+      "goalsFor": 27,
+      "goalsAgainst": 17,
+      "form": [
+        "L",
+        "D",
+        "D",
+        "W",
+        "D"
+      ],
+      "goalDifference": 10,
+      "position": 2
+    },
+    {
+      "id": 14,
+      "code": 14,
+      "name": "Liverpool",
+      "shortName": "LIV",
+      "played": 14,
+      "points": 25,
+      "goalsFor": 21,
+      "goalsAgainst": 15,
+      "form": [
+        "W",
+        "W",
+        "D",
+        "W",
+        "L"
+      ],
+      "goalDifference": 6,
+      "position": 3
+    },
+    {
+      "id": 5,
+      "code": 36,
+      "name": "Brighton",
+      "shortName": "BHA",
+      "played": 14,
+      "points": 24,
+      "goalsFor": 26,
+      "goalsAgainst": 10,
+      "form": [
+        "W",
+        "L",
+        "L",
+        "D",
+        "D"
+      ],
+      "goalDifference": 16,
+      "position": 4
+    },
+    {
+      "id": 13,
+      "code": 2,
+      "name": "Leeds",
+      "shortName": "LEE",
+      "played": 14,
+      "points": 23,
+      "goalsFor": 19,
+      "goalsAgainst": 12,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "L",
+        "W"
+      ],
+      "goalDifference": 7,
+      "position": 5
+    },
+    {
+      "id": 4,
+      "code": 94,
+      "name": "Brentford",
+      "shortName": "BRE",
+      "played": 14,
+      "points": 22,
+      "goalsFor": 26,
+      "goalsAgainst": 13,
+      "form": [
+        "L",
+        "W",
+        "W",
+        "D",
+        "D"
+      ],
+      "goalDifference": 13,
+      "position": 6
+    },
+    {
+      "id": 6,
+      "code": 8,
+      "name": "Chelsea",
+      "shortName": "CHE",
+      "played": 14,
+      "points": 22,
+      "goalsFor": 27,
+      "goalsAgainst": 24,
+      "form": [
+        "L",
+        "L",
+        "L",
+        "W",
+        "W"
+      ],
+      "goalDifference": 3,
+      "position": 7
+    },
+    {
+      "id": 3,
+      "code": 91,
+      "name": "Bournemouth",
+      "shortName": "BOU",
+      "played": 14,
+      "points": 22,
+      "goalsFor": 20,
+      "goalsAgainst": 17,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "D",
+        "L"
+      ],
+      "goalDifference": 3,
+      "position": 8
+    },
+    {
+      "id": 11,
+      "code": 88,
+      "name": "Hull City",
+      "shortName": "HUL",
+      "played": 14,
+      "points": 21,
+      "goalsFor": 19,
+      "goalsAgainst": 14,
+      "form": [
+        "L",
+        "W",
+        "W",
+        "D",
+        "W"
+      ],
+      "goalDifference": 5,
+      "position": 9
+    },
+    {
+      "id": 19,
+      "code": 6,
+      "name": "Spurs",
+      "shortName": "TOT",
+      "played": 14,
+      "points": 20,
+      "goalsFor": 16,
+      "goalsAgainst": 13,
+      "form": [
+        "L",
+        "W",
+        "W",
+        "D",
+        "D"
+      ],
+      "goalDifference": 3,
+      "position": 10
+    },
+    {
+      "id": 2,
+      "code": 7,
+      "name": "Aston Villa",
+      "shortName": "AVL",
+      "played": 14,
+      "points": 19,
+      "goalsFor": 21,
+      "goalsAgainst": 23,
+      "form": [
+        "D",
+        "D",
+        "D",
+        "W",
+        "D"
+      ],
+      "goalDifference": -2,
+      "position": 11
+    },
+    {
+      "id": 17,
+      "code": 4,
+      "name": "Newcastle",
+      "shortName": "NEW",
+      "played": 14,
+      "points": 19,
+      "goalsFor": 18,
+      "goalsAgainst": 20,
+      "form": [
+        "D",
+        "D",
+        "W",
+        "W",
+        "L"
+      ],
+      "goalDifference": -2,
+      "position": 12
+    },
+    {
+      "id": 9,
+      "code": 11,
+      "name": "Everton",
+      "shortName": "EVE",
+      "played": 14,
+      "points": 18,
+      "goalsFor": 16,
+      "goalsAgainst": 19,
+      "form": [
+        "W",
+        "L",
+        "D",
+        "L",
+        "D"
+      ],
+      "goalDifference": -3,
+      "position": 13
+    },
+    {
+      "id": 7,
+      "code": 9,
+      "name": "Coventry City",
+      "shortName": "COV",
+      "played": 14,
+      "points": 15,
+      "goalsFor": 16,
+      "goalsAgainst": 27,
+      "form": [
+        "L",
+        "W",
+        "L",
+        "W",
+        "L"
+      ],
+      "goalDifference": -11,
+      "position": 14
+    },
+    {
+      "id": 18,
+      "code": 17,
+      "name": "Nott'm Forest",
+      "shortName": "NFO",
+      "played": 14,
+      "points": 14,
+      "goalsFor": 13,
+      "goalsAgainst": 18,
+      "form": [
+        "W",
+        "L",
+        "W",
+        "D",
+        "D"
+      ],
+      "goalDifference": -5,
+      "position": 15
+    },
+    {
+      "id": 10,
+      "code": 54,
+      "name": "Fulham",
+      "shortName": "FUL",
+      "played": 14,
+      "points": 13,
+      "goalsFor": 15,
+      "goalsAgainst": 18,
+      "form": [
+        "D",
+        "D",
+        "L",
+        "D",
+        "D"
+      ],
+      "goalDifference": -3,
+      "position": 16
+    },
+    {
+      "id": 12,
+      "code": 40,
+      "name": "Ipswich Town",
+      "shortName": "IPS",
+      "played": 14,
+      "points": 12,
+      "goalsFor": 18,
+      "goalsAgainst": 28,
+      "form": [
+        "L",
+        "L",
+        "D",
+        "L",
+        "L"
+      ],
+      "goalDifference": -10,
+      "position": 17
+    },
+    {
+      "id": 20,
+      "code": 56,
+      "name": "Sunderland",
+      "shortName": "SUN",
+      "played": 14,
+      "points": 12,
+      "goalsFor": 10,
+      "goalsAgainst": 21,
+      "form": [
+        "W",
+        "D",
+        "L",
+        "L",
+        "W"
+      ],
+      "goalDifference": -11,
+      "position": 18
+    },
+    {
+      "id": 16,
+      "code": 1,
+      "name": "Man Utd",
+      "shortName": "MUN",
+      "played": 14,
+      "points": 11,
+      "goalsFor": 18,
+      "goalsAgainst": 30,
+      "form": [
+        "D",
+        "L",
+        "L",
+        "L",
+        "W"
+      ],
+      "goalDifference": -12,
+      "position": 19
+    },
+    {
+      "id": 8,
+      "code": 31,
+      "name": "Crystal Palace",
+      "shortName": "CRY",
+      "played": 14,
+      "points": 8,
+      "goalsFor": 18,
+      "goalsAgainst": 35,
+      "form": [
+        "L",
+        "L",
+        "L",
+        "L",
+        "D"
+      ],
+      "goalDifference": -17,
+      "position": 20
+    }
+  ],
+  "fixtures": {
+    "current": null,
+    "latest": {
+      "id": 137,
+      "gameweek": 14,
+      "kickoff": "2026-12-05T16:35:00Z",
+      "home": "Man Utd",
+      "away": "Coventry City",
+      "homeScore": 3,
+      "awayScore": 1,
+      "status": "final"
+    },
+    "next": {
+      "id": 144,
+      "gameweek": 15,
+      "kickoff": "2026-12-13T19:00:00Z",
+      "home": "Crystal Palace",
+      "away": "Man Utd",
+      "homeScore": null,
+      "awayScore": null,
+      "status": "scheduled"
+    }
+  }
+}
