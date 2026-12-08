@@ -143,7 +143,7 @@ function ExcuseGenerator() {
         <span className="section-icon"><Megaphone size={20} aria-hidden="true" /></span>
         <div>
           <h2 id="excuse-title">Excuse generator</h2>
-          <p>The group chat saw the match. Deny everything.</p>
+          <p>One tap for an excuse. Your Liverpool mate already has the table open.</p>
         </div>
       </div>
       <div className="excuse-content">
