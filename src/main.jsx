@@ -1,6 +1,6 @@
-import { StrictMode, useRef, useState } from 'react'
+import { StrictMode, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { Activity, ArrowRight, ChevronDown, Crosshair, Gift, Goal, Megaphone, Shuffle, Siren } from 'lucide-react'
+import { ChevronDown, Shuffle, Siren } from 'lucide-react'
 import '@fontsource/barlow-condensed/latin-600.css'
 import '@fontsource/barlow-condensed/latin-700.css'
 import '@fontsource-variable/inter'
@@ -44,56 +44,49 @@ function Masthead() {
   return (
     <header className="topbar">
       <div className="shell topbar-inner">
-        <a href="#top" className="wordmark"><span className="brand-icon"><Siren size={19} aria-hidden="true" /></span> UNITED SURVIVAL KIT</a>
-        <span className="gift-tag"><Gift size={15} aria-hidden="true" /> Secret Santa edition</span>
+        <h1><a href="#top" className="wordmark"><span className="brand-icon"><Siren size={19} aria-hidden="true" /></span> United Survival Kit</a></h1>
+        <span className="gift-tag">Secret Santa</span>
       </div>
     </header>
   )
 }
 
-function SurvivalMonitor({ openTable }) {
+function SurvivalMonitor() {
   const { probability, pointsNeeded, progress } = outlook
   const riskText = probability === null ? 'Awaiting final tiebreaker'
     : probability === 100 ? 'Relegation confirmed'
-      : probability === 0 ? 'Safety confirmed'
-        : probability >= 60 ? 'High alert' : probability >= 30 ? 'Elevated risk' : 'Low risk'
+      : probability === 0 ? 'Safety confirmed' : 'Estimate from league position and form'
 
   return (
     <section className="survival-panel" aria-labelledby="survival-title">
       <div className="panel-heading">
-        <span className="section-icon"><Activity size={20} aria-hidden="true" /></span>
         <h2 id="survival-title">Survival monitor</h2>
-        <span className="position-tag"><span className={united.position >= 18 ? 'red-dot' : 'green-dot'} />{united.position}{ordinalSuffix(united.position)} place</span>
+        <span className={`position${united.position >= 18 ? ' position-danger' : ''}`}>{united.position}{ordinalSuffix(united.position)} place</span>
       </div>
       <div className="metrics">
         <div className="metric">
           <h3>Relegation risk</h3>
           <div className="metric-value risk-value">{probability ?? '—'}{probability !== null && <small>%</small>}</div>
-          {probability !== null && (
-            <div className="risk-meter" role="meter" aria-label="Relegation probability" aria-valuenow={probability} aria-valuemin={0} aria-valuemax={100}>
-              <span style={{ left: `clamp(4px, ${probability}%, calc(100% - 4px))` }} />
+          {probability === null ? <div className="metric-track" aria-hidden="true" /> : (
+            <div className="metric-track risk-track" role="meter" aria-label="Relegation probability" aria-valuenow={probability} aria-valuemin={0} aria-valuemax={100}>
+              <span style={{ width: `${probability}%` }} />
             </div>
           )}
-          <p className="metric-note">
-            <span className={probability !== null && probability < 30 ? 'green-dot' : 'red-dot'} />
-            {riskText}{probability > 0 && probability < 100 && ' · Estimate'}
-          </p>
+          <p className="metric-note">{riskText}</p>
         </div>
         <div className="metric">
           <h3>Points to safety</h3>
           <div className="metric-value">{pointsNeeded}<small>pts</small></div>
-          <div className="safety-meter" role="meter" aria-label="Progress toward the 40-point target" aria-valuemin={0} aria-valuemax={safetyTarget} aria-valuenow={Math.min(safetyTarget, united.points)}>
+          <div className="metric-track safety-track" role="meter" aria-label={`Progress toward the ${safetyTarget}-point target`} aria-valuemin={0} aria-valuemax={safetyTarget} aria-valuenow={Math.min(safetyTarget, united.points)}>
             <span style={{ width: `${progress}%` }} />
           </div>
-          <p className="metric-note">{united.points} points earned <span className="note-separator">/</span> {safetyTarget} target</p>
+          <p className="metric-note">{united.points} of {safetyTarget} points</p>
         </div>
       </div>
       <div className="form-row">
-        <span className="micro-label">Last five</span>
+        <span className="micro-label">Last 5</span>
         <Form results={united.form} />
-        <a className="text-link" href="#table" onClick={openTable}>Full table <ArrowRight size={14} aria-hidden="true" /></a>
       </div>
-      <MatchStrip />
     </section>
   )
 }
@@ -113,13 +106,7 @@ function ExcuseGenerator() {
 
   return (
     <section className="excuse-panel" aria-labelledby="excuse-title">
-      <div className="panel-heading">
-        <span className="section-icon"><Megaphone size={20} aria-hidden="true" /></span>
-        <div>
-          <h2 id="excuse-title">Excuse generator</h2>
-          <p>One tap for an excuse. Your Liverpool mate already has the table open.</p>
-        </div>
-      </div>
+      <h2 id="excuse-title">Excuse generator</h2>
       <div className="excuse-content">
         {excuses.map(excuse => (
           <span className="excuse-measure" key={excuse} aria-hidden="true">“{excuse}”</span>
@@ -127,7 +114,7 @@ function ExcuseGenerator() {
         <blockquote aria-live="polite" aria-atomic="true">“{excuses[current]}”</blockquote>
       </div>
       <button className="excuse-button" type="button" onClick={generate}>
-        <Shuffle size={17} aria-hidden="true" /> Give me an excuse <ArrowRight size={17} aria-hidden="true" />
+        <Shuffle size={17} aria-hidden="true" /> Give me an excuse
       </button>
     </section>
   )
@@ -140,7 +127,6 @@ function MatchStrip() {
   return (
     <section className="match-strip" aria-label="Manchester United fixtures">
       <div className="match-item">
-        <span className="match-icon"><Goal size={20} aria-hidden="true" /></span>
         <div>
           <p className="micro-label">{active ? status[active.status] : 'Last result'}</p>
           {active ? (
@@ -151,7 +137,6 @@ function MatchStrip() {
         </div>
       </div>
       <div className="match-item">
-        <span className="match-icon"><Crosshair size={20} aria-hidden="true" /></span>
         <div>
           <p className="micro-label">Next fixture</p>
           {fixtures.next ? (
@@ -166,9 +151,9 @@ function MatchStrip() {
   )
 }
 
-function LeagueTable({ tableRef }) {
+function LeagueTable() {
   return (
-    <details className="league-details" id="table" ref={tableRef}>
+    <details className="league-details" id="table">
       <summary>
         <span>Premier League table</span>
         <span className="season-label">{season}</span>
@@ -193,25 +178,20 @@ function LeagueTable({ tableRef }) {
 }
 
 function App() {
-  const tableRef = useRef(null)
-
   return (
     <div id="top">
       <Masthead />
       <main id="dashboard" className="shell dashboard">
-        <div className="dashboard-label">
-          <h1 className="kicker"><span className="red-mark" /> The damage report</h1>
-          <span className="snapshot-date"><span className="green-dot" /> FPL snapshot <time dateTime={updatedAt}>{shortDate.format(new Date(updatedAt))}</time></span>
-        </div>
         <div className="dashboard-grid">
-          <SurvivalMonitor openTable={() => { tableRef.current.open = true }} />
+          <SurvivalMonitor />
           <ExcuseGenerator />
         </div>
-        <LeagueTable tableRef={tableRef} />
+        <MatchStrip />
+        <LeagueTable />
       </main>
       <footer className="shell site-footer">
-        <p>The relegation estimate uses league position, season pace and recent form. The 40-point target is a rule of thumb.</p>
-        <a href="https://fantasy.premierleague.com/">Data from Fantasy Premier League <ArrowRight size={13} aria-hidden="true" /></a>
+        <p>The {safetyTarget}-point target is a rule of thumb.</p>
+        <p><a href="https://fantasy.premierleague.com/">FPL data</a> · <time dateTime={updatedAt}>{shortDate.format(new Date(updatedAt))}</time></p>
       </footer>
     </div>
   )
